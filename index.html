@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Wild Tanzania | Majestic Animals of the Savannah</title>
+    <!-- Google Fonts & Font Awesome 6 -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #faf7f0;
+            color: #2c2418;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scroll */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e6dfd1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87c4f;
+            border-radius: 12px;
+        }
+
+        /* hero section */
+        .hero {
+            position: relative;
+            background: linear-gradient(105deg, #1e2a1f 0%, #2c3b2a 100%);
+            min-height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://images.unsplash.com/photo-1516426122078-c23e76319801?w=1600&h=700&fit=crop');
+            background-size: cover;
+            background-position: center 30%;
+            opacity: 0.35;
+            z-index: 0;
+        }
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 850px;
+            padding: 2rem;
+            backdrop-filter: brightness(0.9);
+            background: rgba(0,0,0,0.3);
+            border-radius: 48px;
+            margin: 2rem;
+        }
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.8rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+            text-shadow: 4px 4px 20px rgba(0,0,0,0.4);
+            margin-bottom: 1rem;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            font-weight: 400;
+            max-width: 620px;
+            margin: 0 auto;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+        .hero .tag-icon {
+            font-size: 2rem;
+            margin-bottom: 0.8rem;
+            display: inline-block;
+            background: rgba(255,215,130,0.25);
+            padding: 0.5rem 1rem;
+            border-radius: 60px;
+            backdrop-filter: blur(4px);
+        }
+        @media (max-width: 700px) {
+            .hero h1 { font-size: 2.4rem; }
+            .hero p { font-size: 1rem; }
+        }
+
+        /* main container */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 2rem 2rem 3rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            font-weight: 600;
+            margin: 1.5rem 0 1rem;
+            font-family: 'Playfair Display', serif;
+            color: #2f4f2f;
+            letter-spacing: -0.3px;
+        }
+        .section-sub {
+            text-align: center;
+            color: #6b4c3b;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            border-bottom: 2px dashed #e2cfaa;
+            display: inline-block;
+            width: auto;
+            margin-left: auto;
+            margin-right: auto;
+            padding-bottom: 0.5rem;
+        }
+
+        /* grid cards */
+        .animals-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+
+        .animal-card {
+            background: #ffffffea;
+            border-radius: 28px;
+            overflow: hidden;
+            box-shadow: 0 18px 30px -12px rgba(0, 0, 0, 0.12);
+            transition: all 0.3s cubic-bezier(0.2, 0, 0, 1);
+            backdrop-filter: blur(0px);
+            border: 1px solid rgba(210, 180, 140, 0.3);
+            display: flex;
+            flex-direction: column;
+        }
+        .animal-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 28px 36px -16px rgba(0, 0, 0, 0.2);
+            border-color: #cb9e6b;
+        }
+
+        .card-img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        .animal-card:hover .card-img {
+            transform: scale(1.02);
+        }
+
+        .card-content {
+            padding: 1.5rem 1.4rem 1.6rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .animal-name {
+            font-size: 1.65rem;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+            letter-spacing: -0.3px;
+            color: #2f3e2e;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+        .scientific {
+            font-size: 0.8rem;
+            font-style: italic;
+            color: #8b6b4d;
+            margin-bottom: 0.8rem;
+            border-left: 3px solid #dbb067;
+            padding-left: 8px;
+        }
+        .desc {
+            font-size: 0.9rem;
+            line-height: 1.5;
+            color: #3e362c;
+            margin: 0.7rem 0 1rem;
+            flex: 1;
+        }
+        .status-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: #f3ede3;
+            padding: 0.3rem 0.9rem;
+            border-radius: 60px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            width: fit-content;
+            margin-bottom: 0.9rem;
+            border: 1px solid #e7dcc8;
+        }
+        .location-hint {
+            font-size: 0.8rem;
+            color: #a2713e;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 0.5rem;
+            border-top: 1px solid #f0e3d2;
+            padding-top: 0.7rem;
+        }
+        .location-hint i {
+            font-size: 0.85rem;
+            width: 20px;
+        }
+
+        /* status colors */
+        .status-CR { background: #ffe1e1; color: #b13e3e; border-left: 4px solid #b13e3e; }
+        .status-EN { background: #fff0e0; color: #c96f2c; border-left: 4px solid #c96f2c; }
+        .status-VU { background: #fff3da; color: #b47c2e; border-left: 4px solid #e6a34b; }
+        .status-NT { background: #eaf7e6; color: #5a7d4e; border-left: 4px solid #6f9e4f; }
+        .status-LC { background: #e2f0e6; color: #2c6e3c; border-left: 4px solid #2c8c4a; }
+
+        /* footer */
+        .footer {
+            background: #1e2a1a;
+            color: #f0e7d6;
+            padding: 2rem 2rem;
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 0.85rem;
+        }
+        .footer a {
+            color: #e7c696;
+            text-decoration: none;
+        }
+        .footer a:hover {
+            text-decoration: underline;
+        }
+        .footer .heart {
+            color: #e6b17e;
+        }
+        .attribution {
+            margin-top: 0.5rem;
+            font-size: 0.75rem;
+            opacity: 0.7;
+        }
+
+        @media (max-width: 680px) {
+            .container {
+                padding: 1.5rem;
+            }
+            .animal-name {
+                font-size: 1.4rem;
+            }
+        }
+        .loading-placeholder {
+            text-align: center;
+            padding: 3rem;
+            font-size: 1.2rem;
+            color: #b87c4f;
+        }
+        button, .fake-btn {
+            background: none;
+            border: none;
+        }
+    </style>
+</head>
+<body>
+
+<header class="hero">
+    <div class="hero-content">
+        <div class="tag-icon">
+            <i class="fas fa-paw"></i> <i class="fas fa-tree"></i>
+        </div>
+        <h1>Wild Tanzania</h1>
+        <p>Where the savannah roars with life — discover the extraordinary wildlife that roams the Serengeti, Ngorongoro Crater, and beyond. From the Big Five to the Great Migration, experience Africa's untamed heart.</p>
+    </div>
+</header>
+
+<main>
+    <div class="container">
+        <h2 class="section-title"><i class="fas fa-binoculars"></i> Iconic Animals of Tanzania</h2>
+        <div style="text-align: center;">
+            <span class="section-sub">The pride of East African wilderness</span>
+        </div>
+        
+        <!-- dynamic grid injected by JS -->
+        <div id="animalsGrid" class="animals-grid">
+            <div class="loading-placeholder">
+                <i class="fas fa-spinner fa-pulse"></i> Loading safari wildlife...
+            </div>
+        </div>
+    </div>
+</main>
+
+<footer class="footer">
+    <p><i class="fas fa-map-marker-alt"></i> Tanzania — Land of Kilimanjaro, Zanzibar & endless plains</p>
+    <p>Preserving wildlife for future generations | <i class="fas fa-camera"></i> Images for inspiration & education</p>
+    <div class="attribution">
+        🌿 Conservation status based on IUCN Red List | Data compiled for wildlife awareness
+    </div>
+    <div class="attribution">
+        <i class="fas fa-heart heart"></i> Explore responsibly — support anti-poaching efforts
+    </div>
+</footer>
+
+<script>
+    // ANIMALS DATA - specifically curated for Tanzania's iconic species
+    const tanzaniaAnimals = [
+        {
+            name: "African Lion",
+            scientific: "Panthera leo",
+            description: "The undisputed king of the savannah, lions live in prides across the Serengeti ecosystem. Tanzania hosts one of the largest lion populations in Africa, often spotted lounging on termite mounds or hunting at dusk.",
+            status: "VU",
+            statusLabel: "Vulnerable",
+            location: "Serengeti NP, Ngorongoro Crater",
+            imageUrl: "https://images.unsplash.com/photo-1546182990-dffeafbe841d?w=500&h=330&fit=crop",
+            alt: "Majestic lion resting on savannah grass"
+        },
+        {
+            name: "African Elephant",
+            scientific: "Loxodonta africana",
+            description: "Gentle giants shaping the landscape. Tarangire National Park is famous for huge herds of elephants, especially during dry season. These intelligent matriarchal families roam vast territories.",
+            status: "EN",
+            statusLabel: "Endangered",
+            location: "Tarangire NP, Serengeti, Manyara",
+            imageUrl: "https://images.unsplash.com/photo-1557050544-4d75f8d9d0ba?w=500&h=330&fit=crop",
+            alt: "Elephant family crossing savannah"
+        },
+        {
+            name: "Masai Giraffe",
+            scientific: "Giraffa tippelskirchi",
+            description: "Towering above acacia trees, Masai giraffes are endemic to Tanzania & Kenya. Their distinct irregular spotted pattern makes them unique. Often seen browsing in the Serengeti or Ruaha.",
+            status: "EN",
+            statusLabel: "Endangered",
+            location: "Serengeti, Lake Manyara, Ngorongoro",
+            imageUrl: "https://images.unsplash.com/photo-1516026672322-bc52d61a55d5?w=500&h=330&fit=crop",
+            alt: "Masai giraffe reaching for leaves"
+        },
+        {
+            name: "Plains Zebra",
+            scientific: "Equus quagga",
+            description: "Striped wanderers of the endless plains. Zebras take part in the legendary Great Migration, crossing rivers full of crocodiles. Their unique stripe patterns act as natural camouflage.",
+            status: "NT",
+            statusLabel: "Near Threatened",
+            location: "Serengeti Migration corridor, Ngorongoro",
+            imageUrl: "https://images.unsplash.com/photo-1484406566174-9da000fda645?w=500&h=330&fit=crop",
+            alt: "Zebra herd grazing in golden light"
+        },
+        {
+            name: "Cheetah",
+            scientific: "Acinonyx jubatus",
+            description: "Speed incarnate, cheetahs thrive on the open Serengeti plains. They rely on explosive acceleration to hunt. Tanzania offers excellent sightings, especially around Simba Kopje.",
+            status: "VU",
+            statusLabel: "Vulnerable",
+            location: "Serengeti plains, Ndutu area",
+            imageUrl: "https://images.unsplash.com/photo-1562690868-60bbe7293e94?w=500&h=330&fit=crop",
+            alt: "Cheetah standing alert on grassland"
+        },
+        {
+            name: "African Leopard",
+            scientific: "Panthera pardus pardus",
+            description: "Elusive and nocturnal, leopards are masters of stealth. In Tanzania, they often rest on sausage trees in Lake Manyara or hide in Seronera riverine thickets. A true symbol of wild elegance.",
+            status: "VU",
+            statusLabel: "Vulnerable",
+            location: "Serengeti, Manyara, Ruaha",
+            imageUrl: "https://images.unsplash.com/photo-1575798880014-2b7e52a3d14c?w=500&h=330&fit=crop",
+            alt: "Leopard resting on a tree branch"
+        },
+        {
+            name: "African Buffalo",
+            scientific: "Syncerus caffer",
+            description: "One of the 'Big Five', buffalo are formidable herd animals. Large herds of over a thousand can be seen in the Serengeti. Known for their unpredictable nature and powerful build.",
+            status: "LC",
+            statusLabel: "Least Concern",
+            location: "Serengeti, Katavi, Ngorongoro",
+            imageUrl: "https://images.unsplash.com/photo-1516466723877-e4ec1d736c8a?w=500&h=330&fit=crop",
+            alt: "African buffalo staring intently"
+        },
+        {
+            name: "Black Rhino",
+            scientific: "Diceros bicornis",
+            description: "Critically endangered and rare, black rhinos find sanctuary in Ngorongoro Crater and the Mkomazi reserve. Tanzania is a stronghold for these ancient armored giants.",
+            status: "CR",
+            statusLabel: "Critically Endangered",
+            location: "Ngorongoro Crater, Serengeti (Moru Kopjes)",
+            imageUrl: "https://images.unsplash.com/photo-1517686469429-8bdb88b9f907?w=500&h=330&fit=crop",
+            alt: "Black rhino walking in the bush"
+        },
+        {
+            name: "Hippopotamus",
+            scientific: "Hippopotamus amphibius",
+            description: "River guardians that spend daylight in water to cool off. Hippos are responsible for many human-wildlife conflicts, yet are integral to riverine ecosystems. Hippo pools are common in the Rufiji River.",
+            status: "VU",
+            statusLabel: "Vulnerable",
+            location: "Selous (Nyerere NP), Ruaha River",
+            imageUrl: "https://images.unsplash.com/photo-1547471080-7cc2caa01eaa?w=500&h=330&fit=crop",
+            alt: "Hippo yawning in a river"
+        },
+        {
+            name: "Blue Wildebeest",
+            scientific: "Connochaetes taurinus",
+            description: "The star of the Great Migration! Over 1.5 million wildebeest cycle through Serengeti-Mara ecosystem annually. Their thunderous crossings at the Grumeti and Mara rivers are legendary.",
+            status: "LC",
+            statusLabel: "Least Concern",
+            location: "Serengeti (Grumeti, Mara River)",
+            imageUrl: "https://images.unsplash.com/photo-1564767655885-6f936b2c311d?w=500&h=330&fit=crop",
+            alt: "Wildebeest herd crossing river"
+        }
+    ];
+
+    // helper function to get status badge class and icon
+    function getStatusIconAndClass(statusCode) {
+        switch(statusCode) {
+            case 'CR': return { class: 'status-CR', icon: 'fas fa-skull-crosswalk', label: 'Critically Endangered' };
+            case 'EN': return { class: 'status-EN', icon: 'fas fa-exclamation-triangle', label: 'Endangered' };
+            case 'VU': return { class: 'status-VU', icon: 'fas fa-chart-line', label: 'Vulnerable' };
+            case 'NT': return { class: 'status-NT', icon: 'fas fa-leaf', label: 'Near Threatened' };
+            default: return { class: 'status-LC', icon: 'fas fa-seedling', label: 'Least Concern' };
+        }
+    }
+
+    // Render cards dynamically
+    function renderAnimalCards() {
+        const gridContainer = document.getElementById('animalsGrid');
+        if (!gridContainer) return;
+        
+        let cardsHTML = '';
+        for (let animal of tanzaniaAnimals) {
+            const statusData = getStatusIconAndClass(animal.status);
+            // Custom status label from data if needed
+            const displayStatus = animal.statusLabel || statusData.label;
+            const badgeClass = statusData.class;
+            const statusIcon = statusData.icon;
+            
+            cardsHTML += `
+                <div class="animal-card">
+                    <img class="card-img" src="${animal.imageUrl}" alt="${animal.alt}" loading="lazy" onerror="this.onerror=null;this.src='https://placehold.co/500x330/e7dbbc/8b5a2b?text=Wild+Tanzania';">
+                    <div class="card-content">
+                        <div class="animal-name">
+                            ${animal.name}
+                        </div>
+                        <div class="scientific">
+                            <i class="fas fa-microscope"></i> ${animal.scientific}
+                        </div>
+                        <div class="status-badge ${badgeClass}">
+                            <i class="${statusIcon}"></i> ${displayStatus}
+                        </div>
+                        <div class="desc">
+                            ${animal.description}
+                        </div>
+                        <div class="location-hint">
+                            <i class="fas fa-location-dot"></i> 
+                            <span>Best spot: ${animal.location}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+        gridContainer.innerHTML = cardsHTML;
+    }
+
+    // Optional: add small interactive effect with tooltip for scientific names, but keep clean
+    document.addEventListener('DOMContentLoaded', () => {
+        renderAnimalCards();
+        // simple subtle hero parallax effect (optional)
+        const hero = document.querySelector('.hero');
+        if (hero) {
+            window.addEventListener('scroll', () => {
+                let scrolled = window.pageYOffset;
+                if (scrolled < 500) {
+                    hero.style.backgroundPosition = `center ${scrolled * 0.2}px`;
+                }
+            });
+        }
+    });
+</script>
+</body>
+</html>
